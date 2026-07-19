@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Twister Mission - Splash Screen</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#521800",
+                    "error": "#ffb4ab",
+                    "primary-container": "#ff5c00",
+                    "primary": "#ffb59a",
+                    "surface-tint": "#ffb59a",
+                    "outline-variant": "#5b4137",
+                    "surface-container": "#1d2022",
+                    "tertiary-fixed-dim": "#00dbe9",
+                    "primary-fixed-dim": "#ffb59a",
+                    "surface-container-highest": "#323537",
+                    "inverse-on-surface": "#2d3133",
+                    "background": "#101415",
+                    "surface-container-high": "#272a2c",
+                    "surface-bright": "#363a3b",
+                    "primary-fixed": "#ffdbce",
+                    "on-tertiary": "#00363a",
+                    "surface-container-lowest": "#0b0f10",
+                    "inverse-primary": "#a73a00",
+                    "surface": "#101415",
+                    "secondary": "#b9c7e4",
+                    "on-primary-fixed-variant": "#802a00",
+                    "on-surface": "#e0e3e5",
+                    "secondary-container": "#3c4962",
+                    "on-tertiary-fixed-variant": "#004f54",
+                    "on-background": "#e0e3e5",
+                    "surface-variant": "#323537",
+                    "outline": "#ab897d",
+                    "inverse-surface": "#e0e3e5",
+                    "on-tertiary-container": "#003135",
+                    "on-secondary-fixed-variant": "#39475f",
+                    "on-tertiary-fixed": "#002022",
+                    "error-container": "#93000a",
+                    "surface-dim": "#101415",
+                    "secondary-fixed": "#d6e3ff",
+                    "secondary-fixed-dim": "#b9c7e4",
+                    "on-secondary-fixed": "#0d1c32",
+                    "tertiary-fixed": "#7df4ff",
+                    "tertiary-container": "#00a2ac",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#00dbe9",
+                    "on-primary-fixed": "#370e00",
+                    "on-error": "#690005"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-md": ["JetBrains Mono"],
+                    "display-lg": ["Geist"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scan-overlay::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(255, 92, 0, 0.05) 50%, transparent 100%);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        .btn-active:active {
+            transform: scale(0.95);
+            transition: transform 0.15s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Splash Screen Container -->
+<main class="relative h-screen w-full flex flex-col justify-between items-center text-center overflow-hidden">
+<!-- Full-screen Background with Subtle Overlay -->
+<div class="absolute inset-0 z-0 scan-overlay">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-10000 scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1pNaCWg4PyPfxV2_qw-cjdb81LiuJDRNOPbFSbl7B6S591ZvbAu1Wx1Dzox8ZopX9Ucp6O9RSNFEDWyfCqli8a-o3bbQ9Mu0m0N1fFzitq9wS8VOhO4v1LXa8gFAxiGi2VO5yFz8xBLik17p_T0t05Wt_89OGfUcEm5dFsZnTgonD0-vAmIiv9T73iDLE1wwTvTaaeU-x-euwPQ43EpWNYf6NS_k75Wt541P_5wJnKRG8MtSQnv2U2ut7dUiAZ8teEwI9P7K9NoPz');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/60"></div>
+</div>
+<!-- Top Content / Logo -->
+<div class="relative z-10 pt-24 px-margin-mobile flex flex-col items-center">
+<div class="mb-8 w-24 h-24 md:w-32 md:h-32">
+<img alt="Twister Mission Logo" class="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(255,92,0,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO7W6vfsNthklGwwDs_th7PhpZ2YXs5Z1uPGmB_bv8A1QCO_-Y-6fO4jttg5ONFnJzH146Kc1KXARmICgJgg7eqSjworCw_Q33UaqUZ0VL_pzIs_j2YZtb3kkPXtWpNpN1Bs6f9_Pv9rkvroWeVukB9XRT_Kt3gv0JXDHafoNd56Sf3d5eUwrIxLAil2Nz3e3211bkO433vRvwAmRgvfPtzYJlMKWrzymD9DsFr_1HXEKr-13Y9qANz35eDxWkWfEj3PP4EJIltN03"/>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary-container mb-2 tracking-tighter">
+                TWISTER MISSION
+            </h1>
+<p class="font-label-md text-label-md text-tertiary-fixed-dim uppercase tracking-[0.2em]">
+                PROBING THE STORM'S ORIGIN
+            </p>
+</div>
+<!-- Bottom Content / Actions -->
+<div class="relative z-10 pb-24 px-margin-mobile w-full max-w-md">
+<!-- Bento-style Data Readout -->
+<div class="glass-panel rounded-xl p-6 mb-8 text-left grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 block">STORM INTENSITY</span>
+<span class="font-label-md text-label-md text-primary font-bold">EF-4 PROJECTED</span>
+</div>
+<div class="space-y-1 text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 block">LOCAL RADAR</span>
+<span class="font-label-md text-label-md text-tertiary font-bold">ACTIVE SCAN</span>
+</div>
+<div class="col-span-2 h-px bg-white/10 my-1"></div>
+<div class="col-span-2 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface italic">System Status: Stable</span>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-headline-md text-headline-md rounded-lg shadow-lg hover:brightness-110 active:scale-95 transition-all uppercase tracking-wider">
+                    START MISSION
+                </button>
+<div class="flex justify-center gap-6 mt-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-sm text-label-sm">CONFIGURATION</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-label-sm text-label-sm">ARCHIVES</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer / HUD Elements -->
+<div class="absolute bottom-6 left-0 w-full px-12 z-10 flex justify-between items-center opacity-40 pointer-events-none hidden md:flex">
+<div class="font-label-sm text-label-sm flex flex-col">
+<span>COORD: 35.2226° N, 97.4395° W</span>
+<span>AZIMUTH: 184° REL</span>
+</div>
+<div class="font-label-sm text-label-sm text-right flex flex-col">
+<span>DEPLOYED SENSORS: 08/12</span>
+<span>UPLINK: SECURE (L5)</span>
+</div>
+</div>
+</main>
+<script>
+        // Interactive hover effect for the CTA button to shift the light in the background
+        const btn = document.querySelector('button');
+        const bg = document.querySelector('.bg-cover');
+
+        btn.addEventListener('mouseenter', () => {
+            bg.style.transform = 'scale(1.1) translateY(-1%)';
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            bg.style.transform = 'scale(1.05) translateY(0)';
+        });
+    </script>
+</body></html>

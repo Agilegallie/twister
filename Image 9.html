@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TWISTER MISSION - DATA UPLOAD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-tint": "#ffb59a",
+                  "surface": "#101415",
+                  "primary-container": "#ff5c00",
+                  "tertiary-fixed": "#7df4ff",
+                  "background": "#101415",
+                  "surface-variant": "#323537",
+                  "tertiary": "#00dbe9",
+                  "inverse-surface": "#e0e3e5",
+                  "on-error": "#690005",
+                  "secondary-fixed": "#d6e3ff",
+                  "on-secondary-fixed-variant": "#39475f",
+                  "tertiary-fixed-dim": "#00dbe9",
+                  "error-container": "#93000a",
+                  "on-primary-fixed-variant": "#802a00",
+                  "surface-container-highest": "#323537",
+                  "on-surface-variant": "#e4beb1",
+                  "on-tertiary-fixed": "#002022",
+                  "surface-container-low": "#191c1e",
+                  "surface-bright": "#363a3b",
+                  "secondary-container": "#3c4962",
+                  "secondary": "#b9c7e4",
+                  "on-tertiary-container": "#003135",
+                  "on-secondary-fixed": "#0d1c32",
+                  "secondary-fixed-dim": "#b9c7e4",
+                  "surface-container": "#1d2022",
+                  "on-tertiary": "#00363a",
+                  "on-surface": "#e0e3e5",
+                  "on-primary-fixed": "#370e00",
+                  "error": "#ffb4ab",
+                  "primary-fixed": "#ffdbce",
+                  "on-primary-container": "#521800",
+                  "surface-dim": "#101415",
+                  "on-primary": "#5a1b00",
+                  "on-tertiary-fixed-variant": "#004f54",
+                  "on-error-container": "#ffdad6",
+                  "inverse-on-surface": "#2d3133",
+                  "tertiary-container": "#00a2ac",
+                  "surface-container-lowest": "#0b0f10",
+                  "outline-variant": "#5b4137",
+                  "primary": "#ffb59a",
+                  "on-background": "#e0e3e5",
+                  "on-secondary": "#233148",
+                  "surface-container-high": "#272a2c",
+                  "outline": "#ab897d",
+                  "inverse-primary": "#a73a00",
+                  "primary-fixed-dim": "#ffb59a",
+                  "on-secondary-container": "#abb9d6"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "container-max": "1440px",
+                  "margin-mobile": "16px",
+                  "gutter": "24px",
+                  "margin-desktop": "48px",
+                  "unit": "4px"
+          },
+          "fontFamily": {
+                  "headline-lg-mobile": ["Geist"],
+                  "headline-lg": ["Geist"],
+                  "display-lg": ["Geist"],
+                  "body-md": ["Geist"],
+                  "label-sm": ["JetBrains Mono"],
+                  "label-md": ["JetBrains Mono"],
+                  "headline-md": ["Geist"],
+                  "body-lg": ["Geist"]
+          },
+          "fontSize": {
+                  "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                  "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .progress-bar-fill {
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body {
+      background-color: #101415;
+      color: #e0e3e5;
+      font-family: 'Geist', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24 md:pb-0 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-margin-desktop h-16 bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">menu</span>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md font-bold tracking-tight text-primary">TWISTER MISSION</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant/70 hidden md:block">MISSION TIME: 04:22:15</span>
+<span class="material-symbols-outlined text-primary">settings</span>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+<!-- Primary Analysis: Thermal/Hurricane Heat Map -->
+<section class="md:col-span-8 group">
+<div class="glass-card rounded-xl overflow-hidden relative aspect-video flex flex-col">
+<div class="absolute top-4 left-4 z-10 flex items-center gap-2">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-sm font-bold tracking-widest">LIVE ANALYSIS</span>
+<span class="font-label-sm text-label-sm text-white/60">LAYER: BAROMETRIC_THERMAL_03</span>
+</div>
+<!-- Heat Map Visual (Inspired by Third Phone) -->
+<div class="flex-grow w-full relative">
+<div class="absolute inset-0 bg-[url('placeholder')] bg-cover bg-center opacity-90 mix-blend-screen" data-alt="A high-contrast scientific satellite visualization of a massive hurricane vortex over an ocean. The image uses a thermal heat-map color palette with deep blues and purples for the surrounding storm clouds, intensifying into vibrant oranges, neon yellows, and burning reds at the eye wall. Fine white isometric data grid lines are superimposed over the atmospheric chaos, creating a sophisticated HUD mission control aesthetic. The lighting is dramatic, emphasizing the swirling motion of the storm system."></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-40"></div>
+</div>
+<div class="p-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PEAK VELOCITY</p>
+<p class="font-headline-md text-headline-md text-primary">184 MPH</p>
+</div>
+<div class="h-10 w-[1px] bg-white/10"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CORE PRESSURE</p>
+<p class="font-headline-md text-headline-md text-tertiary">912 MBAR</p>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">zoom_in</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">layers</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Packets & Summary -->
+<section class="md:col-span-4 flex flex-col gap-6">
+<div class="glass-card rounded-xl p-6 flex-grow">
+<h2 class="font-label-md text-label-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">folder_open</span> GATHERED PACKETS
+          </h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">sensors</span>
+<div>
+<p class="font-label-md text-label-md">Atmospheric Probes</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">Aurelia-04 Series</p>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-primary">42.8 GB</p>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">videocam</span>
+<div>
+<p class="font-label-md text-label-md">Thermal Imaging</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">8K RAW Spectral</p>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-primary">124.1 GB</p>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">analytics</span>
+<div>
+<p class="font-label-md text-label-md">Telemetry Logs</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">Flight Path Vectors</p>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-primary">12.5 GB</p>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10">
+<div class="flex justify-between items-end mb-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">TOTAL PAYLOAD</p>
+<p class="font-headline-md text-headline-md">179.4 <span class="text-label-md">GB</span></p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant/60">
+              Data integrity verified. All packets signed and ready for uplink to NASA central gateway.
+            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Upload Section -->
+<section class="glass-card rounded-xl p-8 mb-8 relative overflow-hidden">
+<!-- Background subtle glow -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-grow w-full md:max-w-2xl">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-md text-label-md text-primary tracking-widest" id="upload-status">READY FOR UPLOAD</h3>
+<span class="font-label-md text-label-md text-on-surface-variant" id="upload-percent">0%</span>
+</div>
+<div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+<div class="progress-bar-fill h-full bg-primary-container w-0" id="progress-bar"></div>
+</div>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant/70">
+            Encrypted tunnel established via High-Orbit Satellite Link. Estimated time: <span class="text-white">4m 12s</span>.
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+<button class="flex-grow md:flex-initial bg-primary-container text-on-primary-container font-bold px-10 py-4 rounded-lg flex items-center justify-center gap-3 active:scale-95 transition-transform" onclick="startUpload()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">upload</span>
+<span class="font-label-md">UPLOAD DATA TO NASA</span>
+</button>
+<button class="flex-grow md:flex-initial border border-white/20 hover:bg-white/5 text-on-surface font-bold px-10 py-4 rounded-lg transition-colors">
+<span class="font-label-md">RETURN TO MAIN MENU</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Secondary Stats: Bento Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+<div class="glass-card p-4 rounded-xl">
+<p class="font-label-sm text-label-sm text-on-surface-variant">UPLINK STRENGTH</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex gap-1 items-end h-4">
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-3 bg-primary"></div>
+<div class="w-1 h-4 bg-primary"></div>
+<div class="w-1 h-3 bg-white/20"></div>
+</div>
+<span class="font-label-md text-label-md">STABLE</span>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<p class="font-label-sm text-label-sm text-on-surface-variant">PACKET LOSS</p>
+<p class="font-headline-md text-headline-md mt-1">0.02%</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<p class="font-label-sm text-label-sm text-on-surface-variant">DRONE TEMP</p>
+<p class="font-headline-md text-headline-md mt-1 text-tertiary">38°C</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<p class="font-label-sm text-label-sm text-on-surface-variant">BATTERY</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary text-xl">battery_6_bar</span>
+<span class="font-headline-md text-headline-md">74%</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface/90 backdrop-blur-2xl border-t border-white/5 rounded-t-xl shadow-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-label-sm text-label-sm mt-1">Camera</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-6 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">Telemetry</span>
+</button>
+</nav>
+<script>
+    function startUpload() {
+      const progressBar = document.getElementById('progress-bar');
+      const percentLabel = document.getElementById('upload-percent');
+      const statusLabel = document.getElementById('upload-status');
+      
+      statusLabel.textContent = "UPLOADING TO NASA...";
+      statusLabel.classList.add('animate-pulse');
+      
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.random() * 8;
+        if (progress > 100) {
+          progress = 100;
+          clearInterval(interval);
+          statusLabel.textContent = "UPLOAD COMPLETE";
+          statusLabel.classList.remove('animate-pulse');
+          statusLabel.classList.replace('text-primary', 'text-tertiary');
+        }
+        
+        progressBar.style.width = progress + '%';
+        percentLabel.textContent = Math.round(progress) + '%';
+      }, 300);
+    }
+
+    // Interactive Hover Effect for Data Cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+  </script>
+</body></html>

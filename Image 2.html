@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Twister: Storm Intercept</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#00dbe9",
+                    "on-primary-fixed": "#370e00",
+                    "surface-container-low": "#191c1e",
+                    "inverse-surface": "#e0e3e5",
+                    "primary": "#ffb59a",
+                    "outline-variant": "#5b4137",
+                    "on-secondary-container": "#abb9d6",
+                    "on-primary-fixed-variant": "#802a00",
+                    "on-primary": "#5a1b00",
+                    "on-tertiary-fixed": "#002022",
+                    "background": "#101415",
+                    "surface-bright": "#363a3b",
+                    "primary-fixed": "#ffdbce",
+                    "on-primary-container": "#521800",
+                    "surface-container-lowest": "#0b0f10",
+                    "primary-fixed-dim": "#ffb59a",
+                    "on-secondary-fixed-variant": "#39475f",
+                    "surface-container-highest": "#323537",
+                    "outline": "#ab897d",
+                    "on-surface-variant": "#e4beb1",
+                    "secondary": "#b9c7e4",
+                    "on-surface": "#e0e3e5",
+                    "inverse-primary": "#a73a00",
+                    "on-tertiary-fixed-variant": "#004f54",
+                    "inverse-on-surface": "#2d3133",
+                    "tertiary-fixed": "#7df4ff",
+                    "tertiary-container": "#00a2ac",
+                    "tertiary": "#00dbe9",
+                    "error": "#ffb4ab",
+                    "surface": "#101415",
+                    "secondary-container": "#3c4962",
+                    "on-background": "#e0e3e5",
+                    "surface-variant": "#323537",
+                    "on-error": "#690005",
+                    "primary-container": "#ff5c00",
+                    "on-secondary-fixed": "#0d1c32",
+                    "error-container": "#93000a",
+                    "surface-container": "#1d2022",
+                    "on-tertiary": "#00363a",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#ffb59a",
+                    "on-tertiary-container": "#003135",
+                    "secondary-fixed": "#d6e3ff",
+                    "surface-dim": "#101415",
+                    "surface-container-high": "#272a2c",
+                    "secondary-fixed-dim": "#b9c7e4",
+                    "on-secondary": "#233148"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "label-sm": ["JetBrains Mono"],
+                    "display-lg": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .vortex-gradient {
+            background: radial-gradient(circle at center, transparent 30%, rgba(16, 20, 21, 0.9) 100%);
+        }
+        .scan-line {
+            background: linear-gradient(to bottom, transparent, rgba(0, 219, 233, 0.1) 50%, transparent);
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(100%); }
+        }
+        .glimmer {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary overflow-hidden">
+<!-- Hero Background: Massive Storm & Vortex Layer -->
+<div class="fixed inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="A cinematic, high-resolution wide shot of a massive, dark supercell storm cloud at dusk. A powerful tornado vortex descends from the base of the clouds, illuminated by flickers of internal lightning and thousands of tiny, glowing teal sensor probes swirling within the chaotic debris cloud. The atmosphere is intense and moody, with a deep navy and charcoal palette accented by orange horizon light and the high-tech teal shimmer of the probes." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcSk3FbsTR04iJbt9qCUab2J1qC-gyJVGwAcNFwFGwv_b3A2M3ZRmFull_6pLx3K4tWLkTPgtjreWyJcubz4Rcc3DFb2G6QBwRmIvGUdVnN_HUg8RDJmgcAo0lYMDrn6vvBed1ZaY_vLvRQFCX0_gjIW-Mm5CWMJJWpyxMcDgBK23NswcgaGzu9uSzjfBiD2GxXKun2g5DtgMLTjgB6V7RaIDF1nmSOnHwFWlbgVlZDMXWCfsVqkTbjtC5XxmX9-ALpAZIjCtOvV1P')"></div>
+<div class="absolute inset-0 vortex-gradient"></div>
+<!-- Scan lines overlay -->
+<div class="absolute inset-0 scan-line pointer-events-none opacity-20"></div>
+</div>
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-background/40 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cyclone</span>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-primary">TWISTER MISSION</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8">
+<button class="font-label-md text-label-md text-primary font-bold">ANALYSIS</button>
+<button class="font-label-md text-label-md text-on-surface-variant/70 hover:bg-white/5 transition-colors px-2 py-1 rounded">ARCHIVE</button>
+<button class="font-label-md text-label-md text-on-surface-variant/70 hover:bg-white/5 transition-colors px-2 py-1 rounded">SENSORS</button>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant/70 active:scale-95 duration-150">settings</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-20 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto h-screen flex flex-col justify-between">
+<!-- Status & Title -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-primary-container/20 border border-primary-container/50 px-3 py-1 rounded-full">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">INTERCEPT CONFIRMED</span>
+</div>
+<div class="bg-error-container/20 border border-error/50 px-3 py-1 rounded-full animate-pulse">
+<span class="font-label-sm text-label-sm text-error tracking-widest uppercase">CRITICAL COUPLING DETECTED</span>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white max-w-2xl leading-tight">
+                Storm Intercept Phase: <span class="text-tertiary">Vortex Alpha</span>
+</h1>
+</div>
+<!-- Data Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+<!-- Wind Speed Radar -->
+<div class="md:col-span-4 glass-panel p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/10 blur-3xl -mr-16 -mt-16 transition-all group-hover:bg-tertiary/20"></div>
+<div class="flex justify-between items-center relative z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase">Vortex Wind Velocity</span>
+<span class="material-symbols-outlined text-tertiary">speed</span>
+</div>
+<div class="flex items-baseline gap-2 relative z-10">
+<span class="font-display-lg text-[64px] font-bold text-white tracking-tighter">214</span>
+<span class="font-headline-md text-headline-md text-tertiary">MPH</span>
+</div>
+<div class="w-full bg-white/10 h-1 rounded-full overflow-hidden relative z-10">
+<div class="h-full bg-primary transition-all duration-1000" style="width: 84%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/50 relative z-10">PEAK GUSTS RECORDED @ 14:02:11</p>
+</div>
+<!-- Probe Status Feed -->
+<div class="md:col-span-5 glass-panel p-6 rounded-xl flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase">Probe Integrity Matrix</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary glimmer"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary glimmer" style="animation-delay: 0.4s"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary glimmer" style="animation-delay: 0.8s"></span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-white/5 pb-2">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-tertiary">P-01</span>
+<span class="font-body-md text-body-md text-white/80">Active Inflow</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">98.2%</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/5 pb-2">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-tertiary">P-04</span>
+<span class="font-body-md text-body-md text-white/80">Internal Vortex</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">64.5%</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/5 pb-2">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-tertiary">P-09</span>
+<span class="font-body-md text-body-md text-white/80">Debris Shield</span>
+</div>
+<span class="font-label-sm text-label-sm text-error">CRIT</span>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="md:col-span-3 flex flex-col gap-4 h-full justify-end">
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary-fixed py-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all transform active:scale-95 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform" style="font-variation-settings: 'FILL' 1;">videocam</span>
+<span class="font-headline-md text-headline-md font-bold uppercase tracking-widest">RECORD EVIDENCE</span>
+</button>
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant/50 uppercase">Session Duration</span>
+<span class="font-label-md text-label-md text-white tabular-nums" id="timer">00:42:18</span>
+</div>
+<span class="material-symbols-outlined text-primary animate-pulse">record_voice_over</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface/90 backdrop-blur-2xl border-t border-white/5 shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-all cursor-pointer">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-all cursor-pointer">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-label-sm text-label-sm mt-1">Camera</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-6 py-1 active:scale-90 duration-200 cursor-default">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm">Telemetry</span>
+</div>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        // Simple timer logic
+        let seconds = 2538; // 42:18 initial
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            seconds++;
+            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            timerElement.textContent = `${h}:${m}:${s}`;
+        }, 1000);
+
+        // Simulated data fluctuation
+        const windElement = document.querySelector('.font-display-lg');
+        setInterval(() => {
+            const current = parseInt(windElement.textContent);
+            const delta = Math.floor(Math.random() * 5) - 2;
+            windElement.textContent = Math.max(200, current + delta);
+        }, 2000);
+    </script>
+</body></html>

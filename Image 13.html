@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Twister: Mission Evidence</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#00dbe9",
+                        "on-primary-fixed": "#370e00",
+                        "surface-container-low": "#191c1e",
+                        "inverse-surface": "#e0e3e5",
+                        "primary": "#ffb59a",
+                        "outline-variant": "#5b4137",
+                        "on-secondary-container": "#abb9d6",
+                        "on-primary-fixed-variant": "#802a00",
+                        "on-primary": "#5a1b00",
+                        "on-tertiary-fixed": "#002022",
+                        "background": "#101415",
+                        "surface-bright": "#363a3b",
+                        "primary-fixed": "#ffdbce",
+                        "on-primary-container": "#521800",
+                        "surface-container-lowest": "#0b0f10",
+                        "primary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "surface-container-highest": "#323537",
+                        "outline": "#ab897d",
+                        "on-surface-variant": "#e4beb1",
+                        "secondary": "#b9c7e4",
+                        "on-surface": "#e0e3e5",
+                        "inverse-primary": "#a73a00",
+                        "on-tertiary-fixed-variant": "#004f54",
+                        "inverse-on-surface": "#2d3133",
+                        "tertiary-fixed": "#7df4ff",
+                        "tertiary-container": "#00a2ac",
+                        "tertiary": "#00dbe9",
+                        "error": "#ffb4ab",
+                        "surface": "#101415",
+                        "secondary-container": "#3c4962",
+                        "on-background": "#e0e3e5",
+                        "surface-variant": "#323537",
+                        "on-error": "#690005",
+                        "primary-container": "#ff5c00",
+                        "on-secondary-fixed": "#0d1c32",
+                        "error-container": "#93000a",
+                        "surface-container": "#1d2022",
+                        "on-tertiary": "#00363a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#ffb59a",
+                        "on-tertiary-container": "#003135",
+                        "secondary-fixed": "#d6e3ff",
+                        "surface-dim": "#101415",
+                        "surface-container-high": "#272a2c",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "on-secondary": "#233148"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #101415;
+            color: #e0e3e5;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .data-gradient {
+            background: linear-gradient(180deg, rgba(0, 219, 233, 0.1) 0%, rgba(16, 20, 21, 0) 100%);
+        }
+        .glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 219, 233, 0.6);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 219, 233, 0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            animation: scan 8s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-primary">TWISTER MISSION</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-tertiary-fixed-dim uppercase tracking-widest hidden md:block">Active Connection: Secured</span>
+<button class="text-primary hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen pt-16 pb-24 md:pb-0 overflow-hidden">
+<!-- Hero Background: Atmospheric Image Overlay -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, wide-angle photograph of a massive, dark supercell tornado tearing across a flat Midwestern prairie at dusk. Inside the dark, rotating funnel cloud, hundreds of glowing teal-colored electronic probes are swirling violently, illuminated by a massive jagged bolt of blue-white lightning that strikes from the dark clouds to the earth. In the distance, an orange Amazon wildfire glows intensely on the horizon, casting a warm light that contrasts with the cold teal and blue of the storm. The aesthetic is high-fidelity, dramatic, and scientific, like a still from a modern aerospace documentary." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCm5J68Di62z_J4vOPe1q7vAfCpNgHyBrMBhq72JuWHFsFm7_34rlmxFeTQwX0e0T_3uW8vbOTugONGFSFaEOlcfep_h6DG8v0pRI1HWMBIF_aBHwUHgegr_FAG8LCmWjmHpQ4baTuVjVOV0uo_VZ5LejZvYIQbu6imxfxE1G-shydSoCpAXHxW81_uuYNqLCUMc_D7TjXPE7QQUF11I-UC50wuEcw8B6F4G1a_mCC5NbDDiFUKebZ818yxyk1vxOKh3-eEz7kKcjqg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50"></div>
+<div class="scanline"></div>
+</div>
+<!-- Dashboard Content -->
+<div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col min-h-full">
+<!-- Success Status Header -->
+<div class="mb-12 animate-in fade-in slide-in-from-top-4 duration-700">
+<div class="inline-flex items-center gap-3 bg-tertiary/10 border border-tertiary/30 px-4 py-2 rounded-full mb-6">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest">DATA INTEGRITY: 100% VERIFIED</span>
+</div>
+<h2 class="font-display-lg text-display-lg max-w-2xl leading-none mb-4">MISSION SUCCESS:<br/><span class="text-tertiary-fixed-dim glow-cyan">COUPLING PROVEN</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Atmospheric drift patterns confirm high-altitude aerosol transport between the Amazon basin and mid-latitude convective systems.</p>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter flex-grow">
+<!-- Findings Card -->
+<div class="md:col-span-4 glass rounded-xl p-6 flex flex-col justify-between group hover:border-tertiary/50 transition-all">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Key Findings</span>
+<span class="material-symbols-outlined text-on-surface-variant/40">analytics</span>
+</div>
+<ul class="space-y-6">
+<li class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase">Origin</span>
+<span class="font-headline-md text-headline-md text-on-surface">Amazon Wildfire</span>
+</li>
+<li class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase">Drift Distance</span>
+<span class="font-headline-md text-headline-md text-on-surface">1,200 Miles</span>
+</li>
+<li class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase">Target System</span>
+<span class="font-headline-md text-headline-md text-on-surface">EF-4 Tornado</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim">PROBE TELEMETRY: NOMINAL</span>
+</div>
+</div>
+<!-- Mission Evidence Visualizer -->
+<div class="md:col-span-5 glass rounded-xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-tertiary/5 mix-blend-overlay"></div>
+<div class="p-6 h-full flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Capture Stream: EV-092</span>
+<span class="font-label-sm text-label-sm text-error uppercase animate-pulse">Live</span>
+</div>
+<div class="flex-grow flex items-center justify-center py-12">
+<div class="relative w-full aspect-video border border-white/10 rounded overflow-hidden">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-alt="A close-up high-resolution satellite imagery thermal overlay showing the heat signature of the Amazon wildfire in bright orange and yellow, with a long blue-tinted aerosol plume extending thousands of miles across the continent towards a brewing storm system. The visual is technical, with data points, latitudinal lines, and wind velocity vectors overlaid in a clean, minimalist scientific UI style. Deep navy and black backgrounds emphasize the glowing data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_oIwuKbXkorkWRUMU_1Y3T-z0jx3YOkYAbMDQC4sW2X57OwN5qKj7fBdw4asQgMWn1lLPDqfoSKu1fHp8ZhmmU5LPX4HKFzO22vMVj0N2PUndcUxKJtrJH_OY6JEC5lUzg16L3WRM_hvU3jzLFKAgceO37SKR68e1104JD8AjGPoqlOcGlV9VNN4WcOVrp6JPEHCWQLfrWiWAtmpNfOQ_6kT1SUT8e0h3EpfRHyT3nIm1L_GgqL27M-WdTne65sqB6VFCbPa8pcgc"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-16 h-16 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-2 left-2 font-label-sm text-[10px] text-white/50">CAM_LAT: -3.465 | CAM_LNG: -62.215</div>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="flex-grow h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-tertiary-fixed-dim shadow-[0_0_8px_rgba(0,219,233,0.8)]"></div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">TIMELINE SYNC</span>
+</div>
+</div>
+</div>
+<!-- Secondary Actions & Radar -->
+<div class="md:col-span-3 flex flex-col gap-gutter">
+<div class="glass rounded-xl p-6 flex-grow">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-4 block">Telemetry Feed</span>
+<div class="space-y-3 font-label-md text-xs text-tertiary/80 font-mono">
+<div class="flex justify-between border-b border-white/5 pb-1">
+<span>PRS_LVL</span>
+<span class="text-on-surface">942.4 hPa</span>
+</div>
+<div class="flex justify-between border-b border-white/5 pb-1">
+<span>WND_VEL</span>
+<span class="text-on-surface">192.3 mph</span>
+</div>
+<div class="flex justify-between border-b border-white/5 pb-1">
+<span>PRB_CNT</span>
+<span class="text-on-surface">144/144</span>
+</div>
+<div class="flex justify-between border-b border-white/5 pb-1">
+<span>TMP_GRD</span>
+<span class="text-on-surface">Δ 12.4°C</span>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="relative w-32 h-32 rounded-full border-2 border-white/5 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border border-tertiary/20 animate-ping"></div>
+<div class="w-1 h-16 bg-gradient-to-t from-transparent to-tertiary origin-bottom animate-[spin_4s_linear_infinite]"></div>
+<span class="font-label-sm text-[8px] text-tertiary/40 absolute top-2 uppercase">Radar</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-headline-md h-20 flex items-center justify-center gap-3 rounded-xl hover:brightness-110 active:scale-95 transition-all shadow-xl uppercase font-bold tracking-tight">
+<span class="material-symbols-outlined">description</span>
+                        GENERATE MISSION REPORT
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 h-20 bg-surface/90 backdrop-blur-2xl border-t border-white/5 px-4 flex justify-around items-center rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-label-sm text-label-sm">Camera</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-6 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Telemetry</span>
+</a>
+</nav>
+<!-- Interactions Script -->
+<script>
+        // Simple micro-interactions for the cards
+        document.querySelectorAll('.glass').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Simulating live data update
+        setInterval(() => {
+            const telemetryValues = document.querySelectorAll('span.text-on-surface');
+            telemetryValues.forEach(val => {
+                if(val.innerText.includes('hPa') || val.innerText.includes('mph')) {
+                   const current = parseFloat(val.innerText);
+                   const jitter = (Math.random() - 0.5) * 0.2;
+                   val.innerText = (current + jitter).toFixed(1) + (val.innerText.includes('hPa') ? ' hPa' : ' mph');
+                }
+            });
+        }, 3000);
+    </script>
+</body></html>

@@ -1,0 +1,23 @@
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Local configurations
+local.properties
+
+# Log files
+*.log
+
+# OS metadata
+.DS_Store
+
+# IDE configurations
+.idea/
+*.iml
+.navigation/
+
+# Built artifacts
+*.apk
+*.aar
+*.flat
