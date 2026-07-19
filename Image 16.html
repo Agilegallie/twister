@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
+<meta name="description" content="Operational roadmap and scientific hypotheses for Twister Mission Control. Explore our WTC research goals."/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Twister Mission Control - Overview</title>
@@ -137,9 +138,9 @@
 <span class="font-headline-md text-headline-md tracking-tighter text-primary">TWISTER MISSION CONTROL</span>
 </div>
 <div class="hidden md:flex gap-8 items-center">
-<a class="font-label-md text-label-md text-primary transition-colors hover:text-tertiary" href="#">MISSION</a>
-<a class="font-label-md text-label-md text-on-surface-variant transition-colors hover:text-tertiary" href="#">MAP</a>
-<a class="font-label-md text-label-md text-on-surface-variant transition-colors hover:text-tertiary" href="#">TELEMETRY</a>
+<a class="font-label-md text-label-md text-primary transition-colors hover:text-tertiary" href="./Image 3.html">MISSION</a>
+<a class="font-label-md text-label-md text-on-surface-variant transition-colors hover:text-tertiary" href="./Image 7.html">MAP</a>
+<a class="font-label-md text-label-md text-on-surface-variant transition-colors hover:text-tertiary" href="./Image 22.html">TELEMETRY</a>
 <button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-full hover:bg-surface-container-highest transition-all active:scale-95 border border-white/5">
 <span class="material-symbols-outlined text-[18px]">settings</span>
 <span class="font-label-sm text-label-sm">SPECS</span>
@@ -251,7 +252,7 @@
 <span class="material-symbols-outlined text-[18px]">terminal</span>
                         Developer Node
                     </h4>
-<button class="w-full flex items-center justify-between p-4 bg-surface-container-low border border-white/5 rounded hover:bg-surface-container transition-all group">
+<button onclick="window.location.href='./Image 23.markdown'" class="w-full flex items-center justify-between p-4 bg-surface-container-low border border-white/5 rounded hover:bg-surface-container transition-all group">
 <div class="text-left">
 <span class="font-label-md text-label-md block">HANDOFF DOCS</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">Aura v2.4 System Token</span>
@@ -322,7 +323,7 @@
                     launchStatus.innerText = 'MISSION CONNECTED. REDIRECTING...';
                     launchStatus.classList.add('text-tertiary');
                     setTimeout(() => {
-                        alert('Redirecting to Mission Telemetry Hub...');
+                        alert('Redirecting to Mission Telemetry Hub...'); window.location.href='./Image 22.html';
                         // Reset for demo
                         progress = 0;
                         isLaunching = false;
